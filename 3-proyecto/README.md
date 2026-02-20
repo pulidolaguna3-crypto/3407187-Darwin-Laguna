@@ -1,331 +1,142 @@
-# 📦 Proyecto Semana 02: Gestor de Colección
+💳 MicroCredit
+Plataforma de Microcréditos
+Proyecto Semana 02 — Gestor de Colección
+Dominio asignado: Plataforma de Microcréditos
 
-> **🎯 ÚNICO ENTREGABLE**: Este proyecto es el **único entregable obligatorio** para aprobar la semana.
+¿De qué trata mi dominio?
+Mi dominio es una plataforma de microcréditos, es decir, una aplicación web que permite gestionar solicitudes de créditos de bajo monto destinados a personas naturales y pequeños emprendedores colombianos. Cada solicitud representa un microcrédito con datos del solicitante, propósito del crédito, tipo de financiación, nivel de riesgo, monto en pesos COP y plazo de pago en meses.
+Este tipo de plataformas existen en el mundo real (como Bancamía, Fundación WWB o Adelante Colombia) y permiten que personas sin acceso a la banca tradicional puedan obtener capital para sus negocios, proyectos agropecuarios, mejoras de vivienda o emprendimientos.
+Adaptaciones realizadas al dominio
+1. Entidad principal: Solicitud de Crédito
+En la plantilla genérica la entidad se llamaba 'Elemento'. Yo la reemplacé por Solicitud, que representa un microcrédito en proceso de evaluación o seguimiento.
+Cada solicitud tiene estas propiedades específicas de mi dominio:
 
-## 🏛️ Política de Dominios Únicos
+Propiedad	Tipo	Descripción
+name	String	Nombre del solicitante (ej. 'María González')
+description	String	Propósito del crédito (ej. 'capital para tienda de ropa')
+category	String	Tipo de crédito (emprendimiento, agropecuario, etc.)
+priority	String	Nivel de riesgo de la solicitud (bajo/medio/alto)
+amount	Number	Monto solicitado en pesos colombianos COP
+term	Number	Plazo de pago en meses (1 a 60)
+active	Boolean	true = crédito activo / false = crédito cerrado/saldado
 
-**Tu dominio fue asignado por el instructor al inicio del trimestre.** Este proyecto debe implementarse completamente dentro del contexto de tu dominio asignado.
+2. Categorías de mi dominio (CATEGORIES)
+Reemplacé las categorías genéricas por los tipos de microcrédito más comunes en el sector de finanzas inclusivas colombiano:
 
-### ¿Por qué dominios únicos?
-
-- Previene copia entre compañeros
-- Fomenta implementaciones originales
-- Desarrolla capacidad de abstracción
-- Aplica conceptos generales a contextos específicos
-
----
-
-## 🎯 Objetivos del Proyecto
-
-Construir una aplicación completa de gestión de colección que consolide todos los conceptos aprendidos en Week-02:
-
-- ✅ Spread & Rest operators
-- ✅ Default parameters
-- ✅ Array methods (map, filter, reduce, find, etc.)
-- ✅ Object enhancements
-- ✅ Manipulación del DOM
-- ✅ LocalStorage para persistencia
-- ✅ Inmutabilidad y programación funcional
-
----
-
-## 📋 Descripción
-
-Aplicación web para gestionar una colección de elementos de tu dominio asignado con las siguientes características:
-
-### Funcionalidades Principales
-
-1. **Crear elementos** con propiedades específicas de tu dominio
-2. **Listar elementos** con filtros (todos, activos, inactivos)
-3. **Editar elementos** existentes
-4. **Eliminar elementos**
-5. **Marcar como activo/inactivo** (o estado equivalente en tu dominio)
-6. **Filtrar** por categoría y prioridad/nivel
-7. **Buscar** elementos por texto
-8. **Estadísticas** (total, activos, inactivos, por categoría)
-9. **Persistencia** en LocalStorage
-
-### Características Técnicas
-
-- **Sin frameworks**: JavaScript puro (ES2023)
-- **Inmutabilidad**: Nunca mutar el estado directamente
-- **Array methods**: Uso intensivo de map, filter, reduce
-- **Spread/Rest**: Para copiar y actualizar objetos/arrays
-- **Modular**: Código organizado en funciones puras
-
----
-
-## 💡 Ejemplos de Adaptación por Dominio
-
-> **⚠️ IMPORTANTE**: Estos son ejemplos ilustrativos. Usa el dominio que te asignó tu instructor.
-
-| Concepto Genérico | Ejemplo: Planetario 🔭 | Ejemplo: Acuario 🐠 |
-|-------------------|------------------------|---------------------|
-| **Elemento** | Cuerpo celeste | Especie marina |
-| **Propiedades** | nombre, tipo, distancia, magnitud | nombre, tipo, tanque, cantidad |
-| **Categorías** | planeta, estrella, asteroide, cometa | pez, mamífero, invertebrado, anfibio |
-| **Estado activo** | Visible esta noche | En exhibición |
-| **Prioridad/Nivel** | Brillo (alta/media/baja) | Peligrosidad (alta/media/baja) |
-| **Estadísticas** | Por tipo, por visibilidad | Por tanque, por tipo |
-
----
-
-## 🏗️ Estructura del Proyecto
-
-```
-3-proyecto/
-├── README.md           # Este archivo
-├── starter/
-│   ├── index.html      # HTML inicial
-│   ├── styles.css      # Estilos base
-│   └── script.js       # Código inicial con TODOs
-└── solution/
-    └── script.js       # Referencia (no copiar)
-```
-
----
-
-## 📝 Modelo de Datos
-
-### Estructura Genérica del Elemento
-
-```javascript
-// Adapta este modelo a tu dominio
-{
-  id: 1,                      // Número único (Date.now())
-  name: "...",                // String - nombre del elemento
-  description: "...",         // String (opcional)
-  active: true,               // Boolean - estado activo/inactivo
-  priority: "high",           // "low" | "medium" | "high"
-  category: "...",            // Categoría específica de tu dominio
-  createdAt: "2024-01-15",    // String (ISO Date)
-  updatedAt: null,            // String | null
-
-  // Propiedades específicas de tu dominio:
-  // Planetario: magnitude, distance, constellation
-  // Acuario: tankNumber, population, feedingSchedule
-}
-```
-
----
-
-## 🔧 Funciones a Implementar
-
-### 1. Estado y Persistencia
-
-| Función | Descripción |
-|---------|-------------|
-| `loadItems()` | Carga elementos desde LocalStorage |
-| `saveItems(items)` | Guarda elementos en LocalStorage |
-| `getInitialState()` | Retorna estado inicial |
-
-### 2. CRUD Básico
-
-| Función | Descripción |
-|---------|-------------|
-| `createItem(itemData)` | Crea nuevo elemento con spread operator |
-| `updateItem(id, updates)` | Actualiza elemento usando map |
-| `deleteItem(id)` | Elimina elemento usando filter |
-| `toggleItemActive(id)` | Alterna estado activo/inactivo |
-
-### 3. Filtros y Búsqueda
-
-| Función | Descripción |
-|---------|-------------|
-| `filterByStatus(items, status)` | Filtra por estado (all/active/inactive) |
-| `filterByCategory(items, category)` | Filtra por categoría |
-| `filterByPriority(items, priority)` | Filtra por prioridad |
-| `searchItems(items, query)` | Busca en nombre y descripción |
-| `applyFilters(items, filters)` | Aplica todos los filtros encadenados |
-
-### 4. Estadísticas
-
-| Función | Descripción |
-|---------|-------------|
-| `getStats(items)` | Calcula estadísticas usando reduce |
-| `getItemsByCategory(items)` | Agrupa por categoría |
-
-### 5. Renderizado
-
-| Función | Descripción |
-|---------|-------------|
-| `renderItems(items)` | Renderiza lista usando map + template literals |
-| `renderStats(stats)` | Renderiza estadísticas |
-| `renderItem(item)` | Renderiza elemento individual |
-
----
-
-## 🎨 Interfaz de Usuario
-
-### Secciones Requeridas
-
-1. **Header**: Título adaptado a tu dominio y estadísticas rápidas
-2. **Formulario**: Crear/editar elementos con campos de tu dominio
-3. **Filtros**: Por estado, categoría, prioridad + búsqueda
-4. **Lista**: Elementos renderizados con información relevante
-5. **Stats**: Resumen de estadísticas por categoría
-
-### Estados Visuales Sugeridos
-
-- Elementos inactivos: Opacidad reducida
-- Prioridades: Colores diferentes (rojo/amarillo/verde)
-- Categorías: Badges con emojis de tu dominio
-
----
-
-## ✅ Criterios de Evaluación
-
-### Funcionalidad (40 puntos)
-
-- [ ] Crear elementos con todos los campos (10pts)
-- [ ] Editar elementos existentes (8pts)
-- [ ] Eliminar elementos (5pts)
-- [ ] Marcar como activo/inactivo (5pts)
-- [ ] Filtros funcionales (7pts)
-- [ ] Búsqueda funcional (5pts)
-
-### Código (30 puntos)
-
-- [ ] Uso correcto de spread/rest (8pts)
-- [ ] Array methods apropiados (10pts)
-- [ ] Inmutabilidad mantenida (7pts)
-- [ ] Código limpio y organizado (5pts)
-
-### Persistencia y UI (30 puntos)
-
-- [ ] LocalStorage funcionando (10pts)
-- [ ] Estadísticas correctas (10pts)
-- [ ] Interfaz coherente con el dominio (10pts)
-
-**Total: 100 puntos**
-**Mínimo para aprobar: 70 puntos**
-
----
-
-## 🚀 Cómo Empezar
-
-### 1. Define tu Modelo de Datos
-
-Primero, adapta el modelo genérico a tu dominio:
-
-```javascript
-// EJEMPLO Planetario (NO es un dominio asignable)
-const celestialBody = {
-  id: Date.now(),
-  name: "Júpiter",
-  description: "El gigante gaseoso más grande del sistema solar",
-  active: true,           // Visible esta noche
-  priority: "high",       // Brillo: alto
-  category: "planet",     // Tipo: planeta
-  // Propiedades específicas:
-  magnitude: -2.5,
-  distance: "628 millones km",
-  constellation: "Piscis"
+const CATEGORIES = {
+  emprendimiento: { name: 'Emprendimiento', emoji: '🚀' },
+  agropecuario:   { name: 'Agropecuario',   emoji: '🌱' },
+  comercio:       { name: 'Comercio',        emoji: '🏪' },
+  vivienda:       { name: 'Vivienda',        emoji: '🏠' },
 };
-```
+Estas categorías aparecen en el formulario de creación, en los filtros y en las tarjetas de cada solicitud como badges con emoji.
 
-### 2. Completa las Funciones
+3. Niveles de riesgo (antes 'Prioridad')
+El campo priority de la plantilla lo usé para representar el nivel de riesgo crediticio de la solicitud, que es un concepto clave en el análisis financiero:
 
-Abre `starter/script.js` y completa las funciones marcadas con `// TODO:`.
+const PRIORITIES = {
+  high:   { name: 'Riesgo Alto',  color: '#F0584F' },  // 🔴 perfil de alto riesgo
+  medium: { name: 'Riesgo Medio', color: '#F5C842' },  // 🟡 perfil estándar
+  low:    { name: 'Riesgo Bajo',  color: '#3ECF8E' },  // 🟢 perfil confiable
+};
+El color del borde izquierdo de cada tarjeta cambia según el nivel de riesgo, dando una señal visual inmediata al analista de crédito.
 
-### 3. Orden Recomendado
+4. Campos adicionales: monto y plazo
+Esta fue la adición más importante del dominio. Ningún microcrédito tiene sentido sin conocer cuánto dinero se solicita y en cuánto tiempo se pagará. Se agregaron dos campos al formulario:
 
-1. Definir estructura de datos de tu dominio
-2. Implementar `createItem()` y `renderItem()`
-3. Conectar el formulario
-4. Implementar `loadItems()` y `saveItems()`
-5. Añadir toggle activo/inactivo y eliminar
-6. Implementar filtros y búsqueda
-7. Calcular y mostrar estadísticas
-8. Añadir edición de elementos
+Campo HTML	Propiedad JS	Descripción
+#item-amount	amount	Monto solicitado — input number, step $50.000
+#item-term	term	Plazo en meses — input number, min 1 / max 60
+Ambos campos se persisten en localStorage, se muestran en la tarjeta y se recuperan correctamente al editar una solicitud.
 
----
+5. Función formatCurrency()
+Agregué una función auxiliar para mostrar los montos en pesos colombianos con formato legible:
 
-## 💡 Pistas y Consejos
+const formatCurrency = amount => {
+  if (!amount || amount === 0) return '—';
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency', currency: 'COP', maximumFractionDigits: 0
+  }).format(amount);
+};
+Ejemplo: 500000 → $ 500.000 · Usa la API nativa Intl.NumberFormat con localización es-CO para el separador de miles con punto (estándar colombiano).
 
-### Inmutabilidad
+6. Estados: Activo → Cerrado
+En el dominio de microcréditos, marcar una solicitud como inactiva significa que el crédito fue saldado o cerrado. Por eso reemplacé los términos genéricos:
 
-```javascript
-// ❌ MAL: Mutar array directamente
-items.push(newItem);
+Término original	Término adaptado	Razón
+Inactivo	Cerrado	Un crédito saldado se 'cierra'
+Limpiar Inactivos	Limpiar Cerrados	Acción más precisa para el dominio
+Activos	Activos	Se mantiene — aplica igual
 
-// ✅ BIEN: Crear nuevo array con spread
+7. LocalStorage con key de dominio
+Los datos se persisten en el navegador usando una clave específica del dominio para no mezclarlos con otros proyectos del curso:
+
+localStorage.getItem('microcreditos')
+localStorage.setItem('microcreditos', JSON.stringify(itemsToSave))
+
+8. Diseño visual (styles.css)
+El diseño imita el de una plataforma financiera seria y confiable:
+Fondo: dark editorial #0F0F11 con textura de dot-grid sutil
+Cards: fondo #1F1F27 con borde #2A2A35 — elegante sobre fondo oscuro
+Color de acento: ámbar/naranja #F5A742 — cálido y diferenciador
+Tipografía: Syne (headers) + DM Sans (cuerpo) — ninguna fuente genérica
+Borde lateral de tarjetas: cambia según el nivel de riesgo del crédito
+Badges de monto (azul) y plazo (violeta) — identificables de un vistazo
+Botones de acción visibles solo al hover — interfaz limpia
+
+
+Características ES6+ utilizadas
+Característica	Dónde la usé
+Spread operator ...	createItem() para copiar objetos sin mutarlos, applyFilters() para encadenar resultados
+Default parameters	getStats(itemsToAnalyze = []), applyFilters(filters = {})
+Array.map()	updateItem(), toggleItemActive(), renderItems()
+Array.filter()	deleteItem(), clearInactive(), todos los filtros por estado/categoría/riesgo
+Array.reduce()	getStats() para contar por categoría y por nivel de riesgo
+Array.find()	handleItemEdit() para encontrar la solicitud a editar
+Destructuring	applyFilters() para extraer filtros, renderItem() para extraer propiedades
+Template literals	Todo el HTML dinámico en renderItem() y en los badges
+Operador ??	loadItems(), valores por defecto en createItem()
+Optional chaining ?.	CATEGORIES[category]?.name, CATEGORIES[category]?.emoji
+Intl.NumberFormat	formatCurrency() para formato de moneda COP
+
+
+Inmutabilidad del estado
+Nunca muto el array items directamente. Siempre creo arrays nuevos:
+
+// ✅ Correcto — creo un array nuevo con spread
 const newItems = [...items, newItem];
-```
 
-### Actualizar Elemento
-
-```javascript
-// Usa map para actualizar sin mutar
-const updated = items.map(item =>
-  item.id === id ? { ...item, active: !item.active } : item
+// ✅ Correcto — map devuelve un array nuevo
+const updatedItems = items.map(item =>
+  item.id === id ? { ...item, ...updates } : item
 );
-```
 
-### Eliminar Elemento
+// ❌ Nunca hago esto
+items.push(newItem);
+items[0].name = 'otro nombre';
 
-```javascript
-// Usa filter para eliminar sin mutar
-const filtered = items.filter(item => item.id !== id);
-```
 
-### Estadísticas con Reduce
+Cómo conectar los archivos
+En el index.html, la última línea antes de </body> debe apuntar al archivo JavaScript:
 
-```javascript
-// Contar por categoría
-const byCategory = items.reduce((acc, item) => {
-  acc[item.category] = (acc[item.category] ?? 0) + 1;
-  return acc;
-}, {});
-```
+<script src="starter/script.js"></script>
 
----
+⚠️ Verificar que la ruta coincida con la ubicación real del archivo dentro de la carpeta del proyecto.
 
-## 🎓 Conceptos Aplicados
 
-| Concepto | Uso en el Proyecto |
-|----------|-------------------|
-| **Spread Operator** | Copiar arrays `[...items]`, copiar objetos `{ ...item }` |
-| **Rest Parameters** | Funciones con argumentos variables |
-| **Array.map()** | Transformar elementos para renderizar |
-| **Array.filter()** | Filtrar por estado, categoría, búsqueda |
-| **Array.reduce()** | Calcular estadísticas y agrupar |
-| **Array.find()** | Encontrar elemento por ID |
-| **Default Parameters** | `filterByStatus(items, status = 'all')` |
-| **Object Enhancements** | Property shorthand, computed properties |
+Checklist de entrega
+✅ Categorías adaptadas al dominio de microcréditos
+✅ Campos adicionales: monto (COP) y plazo (meses)
+✅ CRUD completo: crear, leer, actualizar, eliminar
+✅ Toggle activo / cerrado por solicitud
+✅ Filtros por estado, tipo de crédito y nivel de riesgo
+✅ Búsqueda en tiempo real por nombre y descripción
+✅ Estadísticas generales con conteo por categoría
+✅ Formato de moneda colombiana con Intl.NumberFormat
+✅ Persistencia con localStorage (key: microcreditos)
+✅ Inmutabilidad del estado en todo el código
+✅ Comentarios en español, nomenclatura técnica en inglés
+✅ Uso de: spread, map, filter, reduce, find, destructuring, template literals
 
----
 
-## 📚 Recursos
-
-- [MDN - LocalStorage](https://developer.mozilla.org/es/docs/Web/API/Window/localStorage)
-- [MDN - Métodos de Array](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array)
-- [JavaScript.info - Métodos de Array](https://javascript.info/array-methods)
-
----
-
-## ⏱️ Tiempo Estimado
-
-- **Definir modelo de datos**: 20 minutos
-- **Implementación básica**: 1.5 horas
-- **Filtros y búsqueda**: 30 minutos
-- **Estadísticas**: 20 minutos
-- **Refinamiento y testing**: 20 minutos
-
-**Total: ~3 horas**
-
----
-
-## 📋 Entregables
-
-1. **Código funcional** adaptado a tu dominio asignado
-2. **README personal** explicando tu implementación específica
-3. **Capturas de pantalla** de la aplicación funcionando
-4. **Todo el código debe usar**:
-   - Nomenclatura técnica en inglés
-   - Comentarios en español
-   - Sintaxis ES2023 exclusivamente
-
----
-
-_Proyecto Week-02 - JavaScript Moderno Bootcamp_
+💳 MicroCredit — Plataforma de Microcréditos · Proyecto Semana 02 · 2025
