@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MicroCredit | Plataforma de Microcréditos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1>💳 Plataforma de Microcréditos</h1>
+      <p class="subtitle">Gestiona solicitudes y seguimiento de microcréditos</p>
+      <div class="stats-summary" id="stats-summary">
+        <span class="stat">Total: <strong id="stat-total">0</strong></span>
+        <span class="stat">Activos: <strong id="stat-active">0</strong></span>
+        <span class="stat">Cerrados: <strong id="stat-inactive">0</strong></span>
+      </div>
+    </header>
+
+    <!-- Formulario de Crédito -->
+    <section class="form-section">
+      <h2 id="form-title">➕ Nueva Solicitud</h2>
+      <form id="item-form" class="item-form">
+        <input type="hidden" id="item-id" value="">
+
+        <div class="form-group">
+          <label for="item-name">Nombre del solicitante *</label>
+          <input
+            type="text"
+            id="item-name"
+            placeholder="Ej: María González"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="item-description">Descripción / Propósito del crédito</label>
+          <textarea
+            id="item-description"
+            rows="3"
+            placeholder="Describe el propósito del microcrédito (ej: capital de trabajo para tienda de ropa)"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="item-category">Tipo de crédito</label>
+            <select id="item-category">
+              <option value="emprendimiento">🚀 Emprendimiento</option>
+              <option value="agropecuario">🌱 Agropecuario</option>
+              <option value="comercio">🏪 Comercio</option>
+              <option value="vivienda">🏠 Vivienda</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-priority">Nivel de riesgo</label>
+            <select id="item-priority">
+              <option value="low">🟢 Bajo</option>
+              <option value="medium" selected>🟡 Medio</option>
+              <option value="high">🔴 Alto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="item-amount">Monto solicitado (COP)</label>
+            <input
+              type="number"
+              id="item-amount"
+              placeholder="Ej: 500000"
+              min="0"
+              step="50000"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="item-term">Plazo (meses)</label>
+            <input
+              type="number"
+              id="item-term"
+              placeholder="Ej: 12"
+              min="1"
+              max="60"
+            >
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            Crear Solicitud
+          </button>
+          <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters-section">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="filter-status">Estado:</label>
+          <select id="filter-status">
+            <option value="all">Todos</option>
+            <option value="active">Activos</option>
+            <option value="inactive">Cerrados</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-category">Tipo:</label>
+          <select id="filter-category">
+            <option value="all">Todos</option>
+            <option value="emprendimiento">Emprendimiento</option>
+            <option value="agropecuario">Agropecuario</option>
+            <option value="comercio">Comercio</option>
+            <option value="vivienda">Vivienda</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-priority">Riesgo:</label>
+          <select id="filter-priority">
+            <option value="all">Todos</option>
+            <option value="high">Alto</option>
+            <option value="medium">Medio</option>
+            <option value="low">Bajo</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-group">
+          <label for="search-input">Buscar:</label>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar solicitante..."
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista de Créditos -->
+    <section class="items-section">
+      <div class="items-header">
+        <h2>📋 Solicitudes de Crédito</h2>
+        <button class="btn btn-outline" id="clear-inactive">
+          🗑️ Limpiar Cerrados
+        </button>
+      </div>
+
+      <div id="item-list" class="item-list">
+        <!-- Los créditos se renderizan aquí con JavaScript -->
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p>📭 No hay solicitudes que mostrar</p>
+        <p class="empty-state-hint">Crea tu primera solicitud usando el formulario arriba</p>
+      </div>
+    </section>
+
+    <!-- Estadísticas Detalladas -->
+    <section class="detailed-stats">
+      <h3>📊 Estadísticas por Tipo de Crédito</h3>
+      <div id="stats-details" class="stats-grid">
+        <!-- Las estadísticas se renderizan aquí con JavaScript -->
+      </div>
+    </section>
+  </div>
+
+  <script src="starter/script.js"></script>
+</body>
+</html>
